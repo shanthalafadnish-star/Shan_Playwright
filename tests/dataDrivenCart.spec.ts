@@ -12,9 +12,12 @@ test.describe('Data-Driven Cart Tests', () => {
       await productCard.getByRole('button', { name: 'Add to cart' }).click();
 
       // Open cart and verify the dynamic product name and price
-      await page.locator('.shopping_cart_link').click();
-      await expect(cartPage.cartItemName).toHaveText(data.productName);
-      await expect(page.locator('.inventory_item_price')).toHaveText(data.price);
+          // Open cart and verify the dynamic product name and price
+    await page.locator('.shopping_cart_link').click();
+    const cartItem = page.locator('.cart_item').filter({ hasText: data.productName });
+    await expect(cartItem.locator('.inventory_item_name')).toHaveText(data.productName);
+    await expect(cartItem.locator('.inventory_item_price')).toHaveText(data.price);
+
     });
   }
 });
