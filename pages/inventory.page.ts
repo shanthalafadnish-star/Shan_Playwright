@@ -8,7 +8,8 @@ export class InventoryPage{
 
     constructor (page:Page){
         this.page = page;
-        this.backpackAddButton = page.getByRole('button',{name: 'Add to cart'}).first();
+        // Target the specific Backpack button instead of .first()
+        this.backpackAddButton = page.locator('[data-test="add-to-cart-sauce-labs-backpack"]');
         this.cartBadge = page.locator('.shopping_cart_badge');
         this.cartLink = page.locator('.shopping_cart_link');
     }

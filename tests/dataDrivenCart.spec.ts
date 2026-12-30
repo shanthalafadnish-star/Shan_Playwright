@@ -8,7 +8,7 @@ test.describe('Data-Driven Cart Tests', () => {
       await page.goto('https://www.saucedemo.com' + '/inventory.html');
 
       // Dynamically locate the product card by name and click its 'Add to cart' button
-      const productCard = page.locator('.inventory_item', { hasText: data.productName });
+      const productCard = page.locator('.cart_item').filter({ hasText: data.productName });
       await productCard.getByRole('button', { name: 'Add to cart' }).click();
 
       // Open cart and verify the dynamic product name and price
